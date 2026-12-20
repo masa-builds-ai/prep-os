@@ -134,7 +134,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button.danger{color:var(--danger)}
 input[type=file]{font-size:12px;height:auto;padding:8px}
 @media(max-width:360px){main{padding:12px 12px 28px}.scenegrid button{font-size:12px}.pill{padding:6px 7px}.weatherbox{padding:7px}.checkrow{gap:5px}.selector label{font-size:12px}.qty{width:52px}.mini{padding:6px}}
-</style></head><body><main><header><div><h1>PREP OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.1</div></div><div class="controls"><button class="pill" id="language"></button><button class="pill" id="theme"></button></div></header><nav id="nav"></nav><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 21</div><div>Build. Learn. Repeat.</div></footer></main><script>
+</style></head><body><main><header><div><h1>PREP OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.2</div></div><div class="controls"><button class="pill" id="language"></button><button class="pill" id="theme"></button></div></header><nav id="nav"></nav><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 21</div><div>Build. Learn. Repeat.</div></footer></main><script>
 "use strict";
 const statusTranslations=new Map();
 const $=id=>document.getElementById(id),tr=(ja,en)=>{const value=lang==="ja"?ja:en;statusTranslations.set(ja,[ja,en]);statusTranslations.set(en,[ja,en]);return value};
@@ -339,4 +339,4 @@ $("theme").onclick=()=>{dark=!dark;localStorage.setItem(THEME,dark?"dark":"light
 window.addEventListener("focus",()=>{autoReset();if(!draft)render();refreshWeather()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){autoReset();if(!draft)render();refreshWeather()}});
 if(storageError)notice=tr("保存データを読み込めませんでした。上書き前にバックアップを確認してください。","Saved data could not be read. Check your backup before overwriting.");
 autoReset();render();refreshWeather();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "472c04b00146434bb0c8b7852f98ab23"}'></script><!-- End Cloudflare Web Analytics --></body></html>
