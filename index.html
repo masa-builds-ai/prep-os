@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7fa"><title>PREP OS</title><style>
+:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--field:#f8fafc;--text:#182437;--muted:#718096;--line:#dce3ec;--accent:#315eaa;--soft:#eaf1fc;--good:#23754b;--goodbg:#e9f7ef;--warn:#a34c15;--warnbg:#fff1e5;--danger:#b53b42;--on:#fff}
+body.dark{color-scheme:dark;--bg:#0c1421;--card:#152031;--field:#101b2b;--text:#eef4ff;--muted:#a9b8cc;--line:#2b3a50;--accent:#87aeff;--soft:#1e3150;--good:#92dfb2;--goodbg:#183729;--warn:#ffc186;--warnbg:#39291d;--danger:#ff9da1;--on:#0c1421}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:600px;margin:auto;padding:16px 16px 38px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:16px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:6px 0}
+.sub,.muted{color:var(--muted)}
+.version{font-size:11px;color:var(--muted);margin-top:5px}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:40px}
+.pill{border-radius:99px;min-height:32px;padding:5px 12px;font-size:12px}
+.controls{display:flex;gap:6px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}
+nav button.active,.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select,textarea{width:100%;min-width:0;height:44px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:9px 10px}
+textarea{resize:vertical}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field{margin-bottom:8px;min-width:0}
+.full{width:100%}
+.photo{height:84px;width:84px;object-fit:contain;background:#fff;border-radius:10px;flex-shrink:0}
+.placeholder{display:grid;place-items:center;background:var(--bg);color:var(--muted)}
+.item{display:flex;align-items:center;gap:12px;cursor:pointer}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+.name{font-size:16px;font-weight:700}
+.price{font-size:18px;font-weight:700;margin-top:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.number{font-size:25px;font-weight:700;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid .item{display:block}
+.grid .photo{width:100%;height:140px;margin-bottom:8px}
+summary{cursor:pointer;padding:10px 0;color:var(--accent)}
+a{color:var(--accent);overflow-wrap:anywhere}
+.link{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.danger{color:#dc2626}
+.hidden{display:none!important}
+#preview{max-height:100px;max-width:100%;object-fit:contain}
+.detail-photo{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px}
+.bar{height:8px;background:var(--accent);border-radius:5px;margin:4px 0 8px}
+footer{font-family:system-ui,sans-serif;text-align:center;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5;margin:12px 0 0;padding:0}
+h1{font-size:32px;line-height:1.15;letter-spacing:1.5px}
+.sub{font-size:13px;margin:5px 0 0}
+.controls{flex-shrink:0}
+.pill{white-space:nowrap;font-size:12px;padding:8px 10px}
+.row>button{flex-shrink:0;white-space:nowrap}
+.row>select{flex:1;min-width:0}
+nav button{font-size:13px;padding:11px 4px;white-space:nowrap}
+input,select,textarea{font-size:16px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row>div{min-width:0}
+.unit{position:relative}
+.unit input{padding-right:48px}
+.unit span{position:absolute;right:10px;top:12px;font-size:12px;color:var(--muted);pointer-events:none}
+.datebox{position:relative;min-width:0}
+.datebox input{display:block;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none}
+.datebox input:invalid{color:transparent}
+.datebox .datehint{position:absolute;left:10px;top:12px;font-size:13px;color:var(--muted);pointer-events:none}
+.datebox input.empty-date::-webkit-datetime-edit{color:transparent}
+.datebox input::-webkit-date-and-time-value{text-align:left}
+.photo-row{margin:8px 0;align-items:flex-end}
+.photo-row img{width:84px;height:84px;object-fit:contain;flex-shrink:0}
+.photo-row button{white-space:normal;flex-shrink:1;min-width:0;max-width:calc(100% - 92px);margin-left:auto;align-self:flex-end;overflow-wrap:anywhere}
+.currency-hint{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.price-row{align-items:flex-start}
+.number{white-space:pre-line}
+.purchase-date-mode{margin-bottom:6px}
+@media(max-width:360px){h1{font-size:27px}.pill{padding:8px 7px}}
+
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+h2{margin-bottom:8px}
+h3{font-size:15px;margin:8px 0}
+.card{overflow:hidden}
+.small{font-size:12px}
+.mini{font-size:12px;padding:7px 9px;min-height:34px}
+.muted{line-height:1.45}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.section-head h2{margin:0}
+.stack{display:grid;gap:8px}
+.scenegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.scenegrid button{min-height:55px;white-space:normal;padding:8px 3px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.weathergrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.weatherbox{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field);min-width:0}
+.weatherbox strong{display:block;font-size:23px;margin:3px 0}
+.weatherbox .small{overflow-wrap:anywhere}
+.weekgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.day{background:var(--field);border:1px solid var(--line);border-radius:9px;text-align:center;padding:6px 2px;font-size:12px;white-space:nowrap;min-width:0}
+.day .weathericon{font-size:18px;display:block;margin:3px 0}
+.weathericon{font-size:26px;line-height:1.1}
+.progress{height:7px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.progress>span{display:block;background:var(--accent);height:100%;border-radius:8px}
+.good{color:var(--good);background:var(--goodbg)}
+.warn{color:var(--warn);background:var(--warnbg)}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:3px 6px;white-space:nowrap}
+.checkrow{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);min-height:44px}
+.checkrow:last-child{border-bottom:0}
+.checkrow input[type=checkbox],.toggle input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+.checkrow label{display:flex;align-items:center;gap:8px;margin:0;color:var(--text);font-size:15px;flex:1;min-width:0;overflow-wrap:anywhere}
+.checkrow .done{text-decoration:line-through;color:var(--muted)}
+.checkrow button{padding:6px 8px;font-size:12px;min-height:34px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);margin:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.listbutton{display:block;text-align:left;min-width:0;width:100%;margin:0 0 7px;padding:12px}
+.listbutton .name{overflow-wrap:anywhere}
+.inlineinput{display:flex;gap:6px;align-items:center}
+.inlineinput input{flex:1;min-width:0}
+.inlineinput button{flex:none}
+.selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.selector label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);padding:6px 7px;border:1px solid var(--line);background:var(--field);border-radius:9px;min-height:44px;margin:0;overflow-wrap:anywhere;min-width:0}
+.selector input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+#selectedRows .checkrow{align-items:flex-start;flex-wrap:wrap}
+.qty{width:60px;height:34px;padding:4px 5px;font-size:14px}
+.stickybar{position:sticky;top:0;z-index:2;background:var(--card);padding:4px 0 8px}
+#notice{min-height:0}
+#notice:not(:empty){padding:8px;background:var(--soft);border:1px solid var(--line);border-radius:10px;margin:0 0 10px;font-size:13px}
+details summary{font-weight:600;font-size:13px}
+details[open] summary{margin-bottom:6px}
+hr{border:none;border-top:1px solid var(--line);margin:10px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{color:var(--danger)}
+input[type=file]{font-size:12px;height:auto;padding:8px}
+@media(max-width:360px){main{padding:12px 12px 28px}.scenegrid button{font-size:12px}.pill{padding:6px 7px}.weatherbox{padding:7px}.checkrow{gap:5px}.selector label{font-size:12px}.qty{width:52px}.mini{padding:6px}}
+</style></head><body><main><header><div><h1>PREP OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.0</div></div><div class="controls"><button class="pill" id="language"></button><button class="pill" id="theme"></button></div></header><nav id="nav"></nav><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 21</div><div>Build. Learn. Repeat.</div></footer></main><script>
+"use strict";
+const $=id=>document.getElementById(id),tr=(ja,en)=>lang==="ja"?ja:en;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cp=v=>JSON.parse(JSON.stringify(v)),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
+const pair=(ja,en=ja)=>({ja,en}),name=o=>o?.[lang]||o?.ja||o?.en||"";
+const localDay=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const fmtTime=t=>new Intl.DateTimeFormat(lang==="ja"?"ja-JP":"en-US",{dateStyle:"medium",timeStyle:"short"}).format(new Date(t));
+const KEY="prep-os-data-v1",LANG="prep-os-language",THEME="prep-os-theme",CACHE="prep-os-weather-cache";
+let lang=localStorage.getItem(LANG)==="en"?"en":"ja",dark=localStorage.getItem(THEME)==="dark";
+const rawCatalog=[
+["ess","貴重品・必需品","Essentials","wallet|財布|Wallet","phone|スマートフォン|Smartphone","keys|自宅の鍵|House keys","transport|交通系ICカード|Transit card","idcard|身分証明書|ID card","cash|現金|Cash","credit|クレジットカード|Credit card","watch|腕時計|Watch","bag|バッグ|Bag","glasses|眼鏡|Glasses","sunglasses|サングラス|Sunglasses","access|入館証|Access card"],
+["electronics","電子機器","Electronics","earphones|イヤホン|Earphones","powerbank|モバイルバッテリー|Power bank","cable|充電ケーブル|Charging cable","charger|充電器|Charger","laptop|ノートPC|Laptop","tablet|タブレット|Tablet","camera|カメラ|Camera","adapter|変換アダプター|Travel adapter","mouse|マウス|Mouse","usb|USBメモリ|USB drive","battery|予備電池|Spare batteries","extension|延長コード|Extension cord"],
+["daily","日用品","Daily essentials","handkerchief|ハンカチ|Handkerchief","tissues|ティッシュ|Tissues","mask|マスク|Face mask","umbrella|折りたたみ傘|Folding umbrella","bottle|水筒|Water bottle","ecobag|エコバッグ|Reusable bag","towel|タオル|Towel","wipes|ウェットティッシュ|Wet wipes","sanitizer|手指消毒剤|Hand sanitizer","comb|くし|Comb","lipbalm|リップクリーム|Lip balm","sunscreen|日焼け止め|Sunscreen","parasol|日傘|Sun umbrella","raincoat|レインコート|Raincoat"],
+["work","仕事・学校","Work & school","staffid|社員証|Employee ID","studentid|学生証|Student ID","notebook|ノート|Notebook","pen|筆記用具|Pens","documents|書類|Documents","folder|クリアファイル|Document folder","lunch|弁当|Packed lunch","uniform|制服|Uniform","planner|手帳|Planner","textbook|教科書|Textbooks","businesscards|名刺|Business cards","presentation|資料|Presentation materials"],
+["health","健康・衛生","Health & hygiene","medicine|常備薬|Personal medication","insurance|健康保険証・資格確認書|Health insurance document","medicalcard|診察券|Clinic card","medbook|お薬手帳|Medication record","toothbrush|歯ブラシ|Toothbrush","toothpaste|歯磨き粉|Toothpaste","contact|コンタクトレンズ|Contact lenses","contactcase|コンタクトケース|Contact lens case","soap|石けん|Soap","bandage|絆創膏|Bandages","hairtie|ヘアゴム|Hair ties","carekit|ケア用品|Care supplies"],
+["clothes","衣類","Clothing","jacket|上着|Jacket","coat|コート|Coat","scarf|マフラー|Scarf","gloves|手袋|Gloves","hat|帽子|Hat","socks|靴下|Socks","underwear|下着|Underwear","shirt|シャツ|Shirt","pants|ズボン|Pants","change|着替え|Change of clothes","shoes|靴|Shoes","pajamas|寝間着|Sleepwear","laundrybag|ランドリーバッグ|Laundry bag","warmers|カイロ|Hand warmers"],
+["food","食品・飲料","Food & drinks","water|飲み水|Drinking water","snacks|おやつ|Snacks","breakfast|朝食|Breakfast","meal|食事|Meal","coffee|コーヒー|Coffee","chopsticks|箸・カトラリー|Cutlery","foodbox|容器|Food container","coolbag|保冷バッグ|Cooler bag","icepack|保冷剤|Ice pack","grocerylist|買い物リスト|Shopping list"],
+["travel","旅行","Travel","passport|パスポート|Passport","tickets|航空券・乗車券|Tickets","booking|予約情報|Booking details","suitcase|スーツケース|Suitcase","packingcube|衣類収納ケース|Packing cubes","toiletries|洗面用品|Toiletries","neckpillow|ネックピロー|Neck pillow","earplugs|耳栓|Earplugs","eyemask|アイマスク|Eye mask","luggagelock|荷物用ロック|Luggage lock","ticketcase|チケットケース|Ticket holder","guidebook|ガイドブック|Guidebook"],
+["sport","スポーツ","Sports","sportswear|トレーニングウェア|Workout clothes","gymshoes|ジム用シューズ|Gym shoes","gymcard|会員証|Membership card","sportstowel|スポーツタオル|Sports towel","sportsbag|スポーツバッグ|Sports bag","swimwear|水着|Swimwear","goggles|ゴーグル|Goggles","mat|マット|Mat","fitness|トレーニング用品|Workout equipment","hairband|ヘアバンド|Headband"],
+["departure","出発前確認","Before leaving","lock|施錠確認|Lock doors","lights|消灯|Turn off lights","windows|窓の確認|Check windows","appliances|家電の確認|Check appliances","gas|火元の確認|Check stove","ac|空調の確認|Check air conditioner","trash|ゴミ出し|Take out trash","schedule|予定の確認|Check schedule","route|移動経路の確認|Check route","alarm|アラーム設定|Set alarm","charge|端末の充電|Charge devices","tomorrow|翌日の準備|Prepare for tomorrow"]
+];
+const defaultCats=rawCatalog.map(v=>({id:v[0],label:pair(v[1],v[2])}));
+const defaultItems=rawCatalog.flatMap(v=>v.slice(3).map(x=>{const [id,ja,en]=x.split("|");return{id,cat:v[0],label:pair(ja,en)}}));
+const rawScenes=[
+["work","出勤","Work",true,"wallet phone keys transport staffid earphones bottle lunch uniform schedule"],
+["out","外出","Going out",true,"wallet phone keys transport handkerchief tissues earphones ecobag"],
+["shopping","買い物","Shopping",false,"wallet phone keys ecobag grocerylist transport coolbag"],
+["travel","旅行","Travel",false,"wallet phone keys passport tickets booking suitcase charger cable toiletries toothbrush change powerbank"],
+["gym","ジム","Gym",false,"phone keys earphones sportswear gymshoes gymcard sportstowel bottle"],
+["clinic","通院","Clinic visit",false,"wallet phone keys insurance medicalcard medbook documents mask"],
+["school","通学","School",true,"wallet phone keys transport studentid textbook notebook pen lunch"],
+["night","就寝前","Bedtime",true,"lock lights alarm charge tomorrow"],
+];
+const defaultScenes=rawScenes.map(v=>({id:v[0],label:pair(v[1],v[2]),daily:v[3],ids:v[4].split(" ").filter(id=>defaultItems.some(i=>i.id===id))}));
+function fresh(){return {schema:1,categories:cp(defaultCats),catalog:cp(defaultItems),scenes:cp(defaultScenes),lists:[],history:[],weather:{enabled:true,place:null}}}
+let storageError=false,state;
+try{const raw=localStorage.getItem(KEY);state=raw?validate(JSON.parse(raw)):fresh()}catch{state=fresh();storageError=true}
+let tab="prepare",view="home",activeId="",draft=null,pickerQuery="",pickerFilter="all",listFilter="all",catalogQuery="",catalogCat="all",settingView="main",catalogEditing="",undoState=null,notice="",weatherStatus="",weatherCache=null,weatherBusy=false,weatherTicket=0,cityResults=[],cityQuery="",cityStatus="",cityTicket=0;
+try{weatherCache=JSON.parse(localStorage.getItem(CACHE)||"null")}catch{}
+function save(){try{if(storageError){if(!confirm(tr("既存保存データを読み込めませんでした。上書きする前に現在の保存データを確認してください。新しいデータで上書きしますか？","Saved data could not be read. Overwrite it with new data?")))return false;storageError=false}localStorage.setItem(KEY,JSON.stringify(state));return true}catch{notice=tr("保存できませんでした。空き容量を確認し、バックアップしてください。","Could not save. Check storage and export a backup.");return false}}
+function mutate(fn,msg=""){const before=cp(state);fn();if(save()){undoState=before;notice=msg}else{state=before}render()}
+function message(s){notice=s;showNotice()}
+function showNotice(){$("notice").innerHTML=notice?esc(notice)+(undoState?' <button class="mini" data-act="undo">'+tr("取り消す","Undo")+'</button>':""):""}
+const itemBy=id=>state.catalog.find(x=>x.id===id),catBy=id=>state.categories.find(x=>x.id===id),listBy=id=>state.lists.find(x=>x.id===id);
+function qty(n){return Number.isInteger(Number(n))?Math.max(1,Math.min(999,Number(n))):1}
+function refItem(it){return {id:uid(),ref:it.id,label:cp(it.label),cat:it.cat,required:true,qty:1,done:false}}
+function itemLabel(i){return name(itemBy(i.ref)?.label||i.label)}
+function stats(l){const total=l.items.length,done=l.items.filter(i=>i.done).length,req=l.items.filter(i=>i.required),pending=req.filter(i=>!i.done).length;return {total,done,pending,required:req.length,ready:total>0&&(req.length?pending===0:done===total)}}
+function resetList(l){l.items.forEach(i=>i.done=false);l.day=localDay();l.logged=false}
+function autoReset(){let changed=false;for(const l of state.lists){if(l.daily&&l.day!==localDay()){resetList(l);changed=true}}if(changed){save();notice=tr("日付変更により日次リストをリセットしました。","Daily lists reset for the new day.")}}
+function record(l){const s=stats(l);if(s.ready&&!l.logged){l.logged=true;state.history.unshift({id:uid(),listId:l.id,label:cp(l.label),time:Date.now(),done:s.done,total:s.total});}}
+function checkList(l,id,on){mutate(()=>{const i=l.items.find(x=>x.id===id);if(i){i.done=on;record(l)}},on?tr("確認しました。","Checked."):tr("確認を解除しました。","Unchecked."))}
+function progress(l){const s=stats(l);return '<div class="progress" aria-label="'+s.done+'/'+s.total+'"><span style="width:'+(s.total?s.done/s.total*100:0)+'%"></span></div>'}
+function navTo(t){if(draft&&!confirm(tr("編集中の内容を破棄しますか？","Discard unsaved changes?")))return;draft=null;tab=t;view=t==="prepare"?"home":"main";settingView="main";notice="";render()}
+function btn(act,label,id="",cls=""){return '<button type="button" class="'+cls+'" data-act="'+act+'" data-id="'+esc(id)+'">'+esc(label)+'</button>'}
+function fieldLabel(ja,en,required=false){return tr(ja,en)+" · "+tr(required?"必須":"任意",required?"Required":"Optional")}
+function render(){document.documentElement.lang=lang;document.body.classList.toggle("dark",dark);document.querySelector('meta[name="theme-color"]').content=dark?"#0c1421":"#f5f7fa";$("subtitle").textContent=tr("準備・持ち物チェック","Preparation & Checklist Manager");$("language").textContent=tr("EN","JP");$("theme").textContent=dark?tr("ライト","Light"):tr("ダーク","Dark");
+$("nav").innerHTML=[["prepare",tr("準備","Prepare")],["lists",tr("リスト","Lists")],["settings",tr("設定","Settings")]].map(([id,n])=>btn("nav",n,id,tab===id?"active":"")).join("");showNotice();if(view==="picker"&&draft){renderPicker();return}if(view==="detail"&&listBy(activeId)){renderDetail();return}if(tab==="prepare")renderHome();else if(tab==="lists")renderLists();else renderSettings()}
+function listCard(l){const s=stats(l);return '<button class="listbutton" data-act="open" data-id="'+esc(l.id)+'"><div class="section-head"><span class="name">'+esc(name(l.label))+'</span><span class="tag '+(s.ready?'good':'warn')+'">'+(s.ready?tr("必須準備完了","Ready"):s.done+" / "+s.total)+'</span></div>'+progress(l)+'<div class="small muted">'+tr("未確認","Remaining")+": "+(s.total-s.done)+(l.daily?" · "+tr("日次","Daily"):"")+'</div></button>'}
+function renderHome(){$("screen").innerHTML='<div id="weather"></div><div class="card"><div class="section-head"><h2>'+tr("準備リスト","Preparation lists")+'</h2>'+btn("custom",tr("+ 新規","+ New"),"","mini primary")+'</div>'+(state.lists.length?state.lists.map(listCard).join(""):'<p class="muted">'+tr("場面を選んで準備リストを作成できます。","Choose a situation to create a checklist.")+'</p>')+'</div><div class="card"><h2>'+tr("場面から作成","Start with a template")+'</h2><div class="scenegrid">'+state.scenes.map(s=>btn("scene",name(s.label),s.id)).join("")+btn("custom",tr("+ カスタム","+ Custom"))+'</div></div>';renderWeather()}
+function renderLists(){$("screen").innerHTML='<div class="card"><div class="section-head"><h2>'+tr("リスト管理","Manage lists")+'</h2>'+btn("custom",tr("+ 新規","+ New"),"","primary mini")+'</div>'+(state.lists.length?state.lists.map(l=>'<div>'+listCard(l)+'<div class="wrap">'+btn("editList",tr("編集","Edit"),l.id,"mini")+btn("duplicate",tr("複製","Duplicate"),l.id,"mini")+btn("deleteList",tr("削除","Delete"),l.id,"mini danger")+'</div><hr></div>').join(""):'<p class="muted">'+tr("登録されたリストはありません。","No lists yet.")+'</p>')+'</div><div class="card"><h2>'+tr("場面別テンプレート","Templates")+'</h2><div class="scenegrid">'+state.scenes.map(s=>btn("scene",name(s.label),s.id)).join("")+'</div></div><div class="card"><div class="section-head"><h2>'+tr("完了履歴","Completion history")+'</h2>'+(state.history.length?btn("clearHistory",tr("削除","Clear"),"","mini danger"):"")+'</div>'+(state.history.length?state.history.map(h=>'<div class="checkrow"><div class="info"><strong>'+esc(name(h.label))+'</strong><div class="small muted">'+esc(fmtTime(h.time))+' · '+h.done+'/'+h.total+'</div></div>'+btn("deleteHistory",tr("削除","Delete"),h.id,"mini danger")+'</div>').join(""):'<p class="muted">'+tr("完了履歴はありません。","No completion history.")+'</p>')+'</div>'}
+function openList(id){activeId=id;view="detail";listFilter="all";render()}
+function renderDetail(){const l=listBy(activeId),s=stats(l);if(!l){view="home";render();return}
+const filtered=l.items.filter(i=>listFilter==="all"||!i.done);
+const rec=weatherSuggestions().filter(x=>!l.items.some(i=>i.ref===x.id));
+$("screen").innerHTML='<div class="card"><div class="section-head">'+btn("back",tr("戻る","Back"),"","mini")+'<div class="wrap">'+btn("editList",tr("編集","Edit"),l.id,"mini")+btn("share",tr("共有","Share"),l.id,"mini")+'</div></div><h2>'+esc(name(l.label))+'</h2><div class="section-head"><strong class="number">'+s.done+' / '+s.total+'</strong><span class="tag '+(s.ready?'good':'warn')+'">'+(s.ready?tr("必須準備完了","Ready to go"):tr("必須未確認","Required remaining")+' '+s.pending)+'</span></div>'+progress(l)+'<p class="small muted">'+tr("未確認","Remaining")+": "+(s.total-s.done)+'</p><div class="split">'+btn("filterAll",tr("すべて","All"),"",listFilter==="all"?"primary":"")+btn("filterPending",tr("未確認のみ","Remaining"),"",listFilter==="pending"?"primary":"")+'</div></div><div class="card">'+(filtered.length?filtered.map(i=>'<div class="checkrow"><label class="'+(i.done?'done':'')+'"><input type="checkbox" data-change="check" data-id="'+esc(i.id)+'" '+(i.done?'checked':'')+'><span>'+esc(itemLabel(i))+(i.qty>1?' ×'+i.qty:'')+'</span></label><span class="tag '+(i.required?'warn':'')+'">'+tr(i.required?"必須":"任意",i.required?"Required":"Optional")+'</span></div>').join(""):'<p class="muted">'+tr("表示する項目はありません。","No items to display.")+'</p>')+'</div>'+(rec.length?'<div class="card"><h2>'+tr("天気からの持ち物候補","Weather suggestions")+'</h2>'+rec.map(x=>'<div class="checkrow"><span class="info">'+esc(name(x.label))+'</span>'+btn("addWeather",tr("追加","Add"),x.id,"mini")+'</div>').join("")+'</div>':'')+'<div class="card"><label class="toggle"><input type="checkbox" data-change="daily" '+(l.daily?'checked':'')+'>'+tr("毎日リセット","Reset daily")+'</label><p class="small muted">'+tr("端末の日付が変わった後の起動時にチェックだけ解除します。","On opening after the local date changes, only checkmarks reset.")+'</p>'+btn("reset",tr("チェックをリセット","Reset checks"),l.id,"full")+'</div>'}
+function beginPicker(sceneId="",editId="",template=false){const l=editId&&!template?listBy(editId):null,scene=state.scenes.find(s=>s.id===sceneId),old=template&&editId?state.scenes.find(s=>s.id===editId):null;
+draft={type:template?"template":"list",id:editId||"",label:cp(l?.label||old?.label||scene?.label||pair("","")),daily:l?.daily??old?.daily??scene?.daily??false,items:l?cp(l.items):(old?.ids||scene?.ids||[]).map(itemBy).filter(Boolean).map(refItem),origin:tab};pickerQuery="";pickerFilter="all";view="picker";render()}
+function renderPicker(){const isTemplate=draft.type==="template";$("screen").innerHTML='<div class="card"><div class="stickybar"><div class="section-head"><h2>'+tr(isTemplate?"場面設定":"リスト作成",isTemplate?"Template settings":"Create list")+'</h2>'+btn("cancel",tr("キャンセル","Cancel"),"","mini")+'</div><label for="draftName">'+fieldLabel("名前","Name",true)+'</label><input id="draftName" maxlength="80" placeholder="'+tr("例：外出準備","e.g. Going out")+'" value="'+esc(name(draft.label))+'"><div class="section-head" style="margin-top:8px"><label class="toggle"><input type="checkbox" data-change="draftDaily" '+(draft.daily?'checked':'')+'>'+tr("日次リセット","Daily reset")+'</label>'+btn("saveDraft",tr("保存","Save"),"","primary")+'</div><p class="small muted" id="pickedCount"></p></div><label for="pickerSearch">'+tr("候補を検索","Search items")+'</label><input id="pickerSearch" placeholder="'+tr("検索","Search")+'" value="'+esc(pickerQuery)+'"><div style="margin-top:7px"><label for="pickerCategory">'+tr("カテゴリー","Category")+'</label><select id="pickerCategory"><option value="all">'+tr("すべて","All categories")+'</option>'+state.categories.map(c=>'<option value="'+esc(c.id)+'" '+(pickerFilter===c.id?'selected':'')+'>'+esc(name(c.label))+'</option>').join("")+'</select></div><details id="chosenDetails" open><summary>'+tr("選択済み項目","Selected items")+'</summary><div id="selectedRows"></div></details><div id="candidateRows"></div>'+btn("saveDraft",tr("保存","Save"),"","full primary")+'</div>';
+$("draftName").oninput=e=>{const v=e.target.value;draft.label=pair(v)};$("pickerSearch").oninput=e=>{pickerQuery=e.target.value;renderPickerRows()};$("pickerCategory").value=pickerFilter;$("pickerCategory").onchange=e=>{pickerFilter=e.target.value;renderPickerRows()};renderPickerRows()}
+function renderPickerRows(){if(!draft||!$("candidateRows"))return;const ids=new Set(draft.items.map(i=>i.ref)),q=pickerQuery.trim().toLowerCase();
+$("pickedCount").textContent=tr("選択済み","Selected")+": "+draft.items.length;
+$("selectedRows").innerHTML=draft.items.length?draft.items.map((i,j)=>'<div class="checkrow"><div class="info"><strong>'+esc(itemLabel(i))+'</strong></div><div class="wrap">'+(draft.type==="list"?'<label class="toggle small"><input type="checkbox" data-change="required" data-id="'+esc(i.id)+'" '+(i.required?'checked':'')+'>'+tr("必須","Required")+'</label><input class="qty" type="number" min="1" max="999" aria-label="'+tr("数量","Quantity")+'" value="'+i.qty+'" data-change="qty" data-id="'+esc(i.id)+'">':'')+btn("up","↑",i.id,"mini")+btn("down","↓",i.id,"mini")+btn("removeDraft",tr("削除","Remove"),i.id,"mini danger")+'</div></div>').join(""):'<p class="small muted">'+tr("候補をチェックしてください。","Select items below.")+'</p>';
+$("candidateRows").innerHTML=state.categories.filter(c=>pickerFilter==="all"||c.id===pickerFilter).map(c=>{const items=state.catalog.filter(i=>i.cat===c.id&&(!q||(i.label.ja+" "+i.label.en).toLowerCase().includes(q)));return items.length?'<h3>'+esc(name(c.label))+'</h3><div class="selector">'+items.map(i=>'<label><input type="checkbox" data-change="pick" data-id="'+esc(i.id)+'" '+(ids.has(i.id)?'checked':'')+'><span>'+esc(name(i.label))+'</span></label>').join("")+'</div>':''}).join("")||'<p class="muted">'+tr("該当する候補がありません。","No matching items.")+'</p>'}
+function saveDraft(){if(!draft)return;const n=name(draft.label).trim();if(!n||!draft.items.length){message(tr("名前と1項目以上を選択してください。","Enter a name and select at least one item."));return}
+const d=cp(draft);d.label.ja=d.label.ja.trim();d.label.en=d.label.en.trim();draft=null;view="main";if(d.type==="template"){tab="settings";settingView="scenes";mutate(()=>{const old=state.scenes.find(s=>s.id===d.id);const s={id:d.id||uid(),label:d.label,daily:d.daily,ids:d.items.map(i=>i.ref)};if(old)state.scenes[state.scenes.indexOf(old)]=s;else state.scenes.push(s)},tr("場面を保存しました。","Template saved."));return}
+tab=d.origin==="settings"?"lists":d.origin;let id=d.id||uid();activeId=id;view="detail";mutate(()=>{const old=listBy(id),l={id,label:d.label,daily:d.daily,items:d.items,day:old?.day||localDay(),logged:old?.logged||false};if(old)state.lists[state.lists.indexOf(old)]=l;else state.lists.push(l);record(l)},tr("リストを保存しました。","List saved."))}
+function renderSettings(){if(settingView==="catalog"){renderCatalog();return}if(settingView==="categories"){renderCategories();return}if(settingView==="scenes"){renderScenes();return}
+$("screen").innerHTML='<div class="card"><h2>'+tr("天気設定","Weather settings")+'</h2><label class="toggle"><input type="checkbox" data-change="weatherEnabled" '+(state.weather.enabled?'checked':'')+'>'+tr("天気を表示する","Show weather")+'</label><p class="small muted">'+tr("選択した地域の緯度・経度をOpen-Meteoに送信します。現在地は許可した場合のみ取得し、準備リストは送信しません。","Selected location coordinates are sent to Open-Meteo. Location is accessed only with permission; no checklist contents are sent.")+'</p><div id="weatherSettings"></div></div><div class="card"><h2>'+tr("候補・場面の管理","Items & templates")+'</h2><div class="stack">'+btn("catalog",tr("持ち物候補を管理","Manage item catalog")+' ('+state.catalog.length+')')+btn("categories",tr("カテゴリーを管理","Manage categories"))+btn("scenes",tr("場面・テンプレートを管理","Manage templates"))+'</div></div><div class="card"><h2>'+tr("バックアップ","Backup")+'</h2><p class="small muted">'+tr("すべてのリスト、候補、設定、履歴をJSONで保存します。","Export all lists, catalog items, preferences and history as JSON.")+'</p>'+btn("export",tr("バックアップを保存","Export backup"),"","full")+'<label style="margin-top:10px" for="importFile">'+tr("バックアップから復元","Restore from backup")+'</label><input type="file" id="importFile" accept=".json,application/json"><p class="small muted">'+tr("復元前に現在のデータをバックアップしてください。","Export current data before restoring.")+'</p></div><div class="card"><h2>'+tr("データとプライバシー","Data & privacy")+'</h2><p class="small muted">'+tr("準備データは端末のブラウザ内に保存します。別端末との同期はありません。ブラウザデータを削除すると失われる場合があります。","Preparation data stays in this browser. There is no cross-device sync. Clearing browser data may remove it.")+'</p><p class="small muted">'+tr("天気データ：","Weather data: ")+'<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p></div>';renderWeatherSettings();$("importFile").onchange=importBackup}
+function renderCatalog(){const editing=itemBy(catalogEditing);$("screen").innerHTML='<div class="card"><div class="section-head"><h2>'+tr("持ち物候補","Item catalog")+'</h2>'+btn("settingsMain",tr("戻る","Back"),"","mini")+'</div><label for="catName">'+fieldLabel("候補名","Item name",true)+'</label><input id="catName" maxlength="80" placeholder="'+tr("例：財布","e.g. Wallet")+'" value="'+esc(editing?name(editing.label):"")+'"><label for="catSelect" style="margin-top:7px">'+fieldLabel("カテゴリー","Category",true)+'</label><select id="catSelect"><option value="">'+tr("選択してください","Select an option")+'</option>'+state.categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(name(c.label))+'</option>').join("")+'</select><div style="margin-top:8px">'+btn("catalogAdd",editing?tr("保存","Save"):tr("追加","Add"),"","full primary")+(editing?btn("catalogCancel",tr("キャンセル","Cancel"),"","full mini"):"")+'</div></div><div class="card"><div class="section-head"><h2>'+tr("登録済み候補","Registered items")+'</h2><span class="muted small">'+state.catalog.length+'</span></div><input id="catalogSearch" aria-label="'+tr("検索","Search")+'" placeholder="'+tr("検索","Search")+'" value="'+esc(catalogQuery)+'"><select id="catalogFilter" aria-label="'+tr("カテゴリー","Category")+'" style="margin-top:6px"><option value="all">'+tr("すべて","All categories")+'</option>'+state.categories.map(c=>'<option value="'+esc(c.id)+'" '+(catalogCat===c.id?'selected':'')+'>'+esc(name(c.label))+'</option>').join("")+'</select><div id="catalogRows"></div></div>';if(editing)$("catSelect").value=editing.cat;$("catalogSearch").oninput=e=>{catalogQuery=e.target.value;renderCatalogRows()};$("catalogFilter").value=catalogCat;$("catalogFilter").onchange=e=>{catalogCat=e.target.value;renderCatalogRows()};renderCatalogRows()}
+function renderCatalogRows(){const q=catalogQuery.trim().toLowerCase();$("catalogRows").innerHTML=state.catalog.filter(i=>(catalogCat==="all"||i.cat===catalogCat)&&(!q||(i.label.ja+" "+i.label.en).toLowerCase().includes(q))).map(i=>'<div class="checkrow"><div class="info"><strong>'+esc(name(i.label))+'</strong><div class="small muted">'+esc(name(catBy(i.cat)?.label))+'</div></div>'+btn("catalogEdit",tr("編集","Edit"),i.id,"mini")+btn("catalogDelete",tr("削除","Delete"),i.id,"mini danger")+'</div>').join("")||'<p class="muted">'+tr("該当する候補がありません。","No matching items.")+'</p>'}
+function renderCategories(){$("screen").innerHTML='<div class="card"><div class="section-head"><h2>'+tr("カテゴリー管理","Manage categories")+'</h2>'+btn("settingsMain",tr("戻る","Back"),"","mini")+'</div><label for="newCategory">'+fieldLabel("カテゴリー名","Category name",true)+'</label><div class="inlineinput"><input id="newCategory" maxlength="80" placeholder="'+tr("例：ペット用品","e.g. Pet supplies")+'">'+btn("categoryAdd",tr("追加","Add"),"","primary")+'</div></div><div class="card">'+state.categories.map(c=>'<div class="checkrow"><div class="info">'+esc(name(c.label))+' <span class="small muted">('+state.catalog.filter(i=>i.cat===c.id).length+')</span></div>'+btn("categoryEdit",tr("編集","Edit"),c.id,"mini")+btn("categoryDelete",tr("削除","Delete"),c.id,"mini danger")+'</div>').join("")+'</div>'}
+function renderScenes(){$("screen").innerHTML='<div class="card"><div class="section-head"><h2>'+tr("場面・テンプレート","Templates")+'</h2>'+btn("settingsMain",tr("戻る","Back"),"","mini")+'</div>'+btn("templateAdd",tr("+ 場面を追加","+ Add template"),"","full primary")+'</div><div class="card">'+state.scenes.map(s=>'<div class="checkrow"><div class="info"><strong>'+esc(name(s.label))+'</strong><div class="small muted">'+s.ids.length+' '+tr("項目","items")+(s.daily?" · "+tr("日次","Daily"):"")+'</div></div>'+btn("templateEdit",tr("編集","Edit"),s.id,"mini")+btn("templateDelete",tr("削除","Delete"),s.id,"mini danger")+'</div>').join("")+'</div>'}
+function weatherKind(c){if(c===0)return ["☀",tr("晴れ","Clear")];if(c===1||c===2)return ["⛅",tr("晴れ時々曇り","Partly cloudy")];if(c===3)return ["☁",tr("曇り","Cloudy")];if(c===45||c===48)return ["≋",tr("霧","Fog")];if([71,73,75,77,85,86].includes(c))return ["❄",tr("雪","Snow")];if(c>=95)return ["⚡",tr("雷雨","Thunderstorms")];if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(c))return ["☂",tr("雨","Rain")];return ["—",tr("不明","Unknown")]}
+const num=(v,u="")=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?Math.round(Number(v))+u:"—";
+const dayName=d=>new Intl.DateTimeFormat(lang==="ja"?"ja-JP":"en-US",{weekday:"short",month:"numeric",day:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));
+const placeName=p=>p?.mode==="geo"?tr("現在地","Current location"):p?.name||"";
+const weatherKey=p=>p?Number(p.lat).toFixed(3)+","+Number(p.lon).toFixed(3):"";
+function cached(){return state.weather.enabled&&state.weather.place&&weatherCache?.key===weatherKey(state.weather.place)&&weatherCache?.data?.daily?weatherCache:null}
+function weatherSuggestions(){const w=cached();if(!w||Date.now()-w.time>6*3600000)return [];const d=w.data.daily,c=d.weather_code?.[0],ids=[];
+if((d.precipitation_probability_max?.[0]??0)>=40||[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(c))ids.push("umbrella","raincoat");if((d.temperature_2m_min?.[0]??99)<=7||[71,73,75,77,85,86].includes(c))ids.push("jacket","scarf","gloves");if((d.temperature_2m_max?.[0]??0)>=28)ids.push("water","hat","sunscreen","parasol","towel");return [...new Set(ids)].map(itemBy).filter(Boolean)}
+function renderWeather(){const el=$("weather");if(!el)return;if(!state.weather.enabled){el.innerHTML="";return}
+const p=state.weather.place,w=cached();let html='<div class="card"><div class="section-head"><h2>'+tr("天気","Weather")+'</h2><div class="wrap">'+(p?btn("refreshWeather",tr("更新","Refresh"),"","mini"):"")+btn("weatherSettings",tr("地域設定","Location"),"","mini")+'</div></div>';
+if(!p){el.innerHTML=html+'<p class="small muted">'+tr("地域を設定すると今日・明日・8日間の天気を表示します。","Set a location to see today, tomorrow and an eight-day forecast.")+'</p>'+btn("weatherSettings",tr("地域を選択","Choose location"),"","full primary")+'</div>';return}
+html+='<p class="muted small">'+esc(placeName(p))+'</p>';if(!w){el.innerHTML=html+'<p class="muted small">'+esc(weatherStatus||tr("天気を取得中…","Loading weather…"))+'</p></div>';return}
+const d=w.data.daily,cur=w.data.current||{},stale=Date.now()-w.time>30*60000;
+function dayBox(j){const k=weatherKind(d.weather_code?.[j]);return '<div class="weatherbox"><div class="small">'+tr(j?"明日":"今日",j?"Tomorrow":"Today")+' · '+esc(dayName(d.time[j]))+'</div><div class="row"><span class="weathericon" aria-hidden="true">'+k[0]+'</span><strong>'+num(j?d.temperature_2m_max?.[j]:cur.temperature_2m,"°")+'</strong></div><div class="small">'+k[1]+'</div><div class="small muted">'+tr("最高","H")+' '+num(d.temperature_2m_max?.[j],"°")+' / '+tr("最低","L")+' '+num(d.temperature_2m_min?.[j],"°")+'</div><div class="small muted">'+tr("降水確率","Rain")+' '+num(d.precipitation_probability_max?.[j],"%")+'</div></div>'}
+html+='<div class="weathergrid">'+dayBox(0)+dayBox(1)+'</div><details open><summary>'+tr("週間予報（今日から7日後まで）","Forecast through 7 days ahead")+'</summary><div class="weekgrid">'+d.time.slice(0,8).map((t,i)=>{const k=weatherKind(d.weather_code?.[i]);return '<div class="day"><strong>'+esc(dayName(t))+'</strong><span class="weathericon" title="'+esc(k[1])+'">'+k[0]+'</span><span>'+num(d.temperature_2m_max?.[i],"°")+' / '+num(d.temperature_2m_min?.[i],"°")+'</span><div class="muted">'+num(d.precipitation_probability_max?.[i],"%")+'</div></div>'}).join("")+'</div></details>';
+const h=w.data.hourly;if(h?.time?.length){let start=h.time.findIndex(t=>t>=String(cur.time||""));if(start<0)start=0;html+='<details><summary>'+tr("時間別予報（12時間）","Hourly forecast (12 hours)")+'</summary><div class="weekgrid">'+h.time.slice(start,start+12).map((t,j)=>'<div class="day">'+esc(t.slice(11,16))+'<span class="weathericon">'+weatherKind(h.weather_code?.[start+j])[0]+'</span><strong>'+num(h.temperature_2m?.[start+j],"°")+'</strong><div class="muted">'+num(h.precipitation_probability?.[start+j],"%")+'</div></div>').join("")+'</div></details>'}
+const rec=weatherSuggestions();if(rec.length)html+='<div class="small"><strong>'+tr("今日の持ち物候補","Suggested items today")+'</strong><p class="muted">'+rec.map(x=>esc(name(x.label))).join(" · ")+'</p></div>';
+html+='<div class="small muted">'+tr("更新","Updated")+': '+esc(fmtTime(w.time))+(stale?' · '+tr("保存済み予報","Cached forecast"):"")+'</div>'+(weatherStatus?'<div class="small muted">'+esc(weatherStatus)+'</div>':"")+'<div class="small muted">'+tr("天気データ：","Weather data: ")+'<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div>';el.innerHTML=html}
+function renderWeatherSettings(){const el=$("weatherSettings");if(!el)return;el.innerHTML='<p class="small muted">'+tr("表示地域","Location")+': '+esc(state.weather.place?placeName(state.weather.place):tr("未設定","Not set"))+'</p><div class="split">'+btn("geo",tr("現在地を取得","Use location"))+btn("clearPlace",tr("地域を解除","Clear location"))+'</div><label for="citySearch" style="margin-top:10px">'+tr("都市名検索","City search")+'</label><div class="inlineinput"><input id="citySearch" placeholder="'+tr("例：東京 / Tokyo","e.g. Tokyo")+'" value="'+esc(cityQuery)+'">'+btn("citySearch",tr("検索","Search"),"","primary")+'</div><div id="cityResults">'+(cityStatus?'<p class="small muted">'+esc(cityStatus)+'</p>':"")+cityResults.map((p,i)=>'<div class="checkrow"><span class="info">'+esc(p.name)+'</span>'+btn("chooseCity",tr("選択","Select"),String(i),"mini")+'</div>').join("")+'</div>';$("citySearch").oninput=e=>cityQuery=e.target.value;$("citySearch").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();searchCity()}}}
+async function getJSON(url,ms=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{const r=await fetch(url,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}}
+async function searchCity(){const q=cityQuery.trim();if(q.length<2){cityStatus=tr("2文字以上を入力してください。","Enter at least two characters.");renderWeatherSettings();return}const ticket=++cityTicket;cityResults=[];cityStatus=tr("検索中…","Searching…");renderWeatherSettings();try{const url=new URL("https://geocoding-api.open-meteo.com/v1/search");url.search=new URLSearchParams({name:q,count:"10",language:lang,format:"json"});const r=await getJSON(url);if(ticket!==cityTicket)return;cityResults=(r.results||[]).filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude)).map(x=>({mode:"city",name:[x.name,x.admin1,x.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:x.latitude,lon:x.longitude}));cityStatus=cityResults.length?"":tr("該当する都市がありません。英語表記でも検索してください。","No city found. Try another spelling.")}catch{if(ticket!==cityTicket)return;cityStatus=tr("検索できませんでした。通信を確認してください。","City search failed. Check your connection.")}renderWeatherSettings()}
+function setPlace(p){state.weather.place=p;state.weather.enabled=true;save();weatherCache=null;weatherTicket++;weatherBusy=false;weatherStatus="";try{localStorage.removeItem(CACHE)}catch{}cityResults=[];cityStatus="";render();refreshWeather(true)}
+function gps(){if(!navigator.geolocation){message(tr("現在地に対応していません。都市検索をご利用ください。","Location unavailable. Use city search."));return}if(!confirm(tr("おおよその現在地を天気取得に利用しますか？","Use your approximate location for weather?")))return;message(tr("現在地を取得中…","Getting location…"));navigator.geolocation.getCurrentPosition(p=>{setPlace({mode:"geo",name:"",lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100});message(tr("現在地を設定しました。","Location set."))},()=>message(tr("取得できませんでした。都市検索をご利用ください。","Could not get location. Use city search.")),{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+async function refreshWeather(force=false){const p=state.weather.place;if(!p||!state.weather.enabled||weatherBusy)return;const key=weatherKey(p);if(!force&&cached()&&Date.now()-cached().time<30*60000)return;weatherBusy=true;const ticket=++weatherTicket;weatherStatus=tr("取得中…","Updating…");renderWeather();
+try{const url=new URL("https://api.open-meteo.com/v1/forecast");url.search=new URLSearchParams({latitude:String(p.lat),longitude:String(p.lon),timezone:"auto",forecast_days:"8",current:"temperature_2m,weather_code",daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",hourly:"temperature_2m,weather_code,precipitation_probability"});
+const data=await getJSON(url);if(ticket!==weatherTicket||key!==weatherKey(state.weather.place))return;if(!Array.isArray(data.daily?.time)||data.daily.time.length<2)throw Error("invalid forecast");weatherCache={key,time:Date.now(),data};try{localStorage.setItem(CACHE,JSON.stringify(weatherCache))}catch{}weatherStatus=""
+}catch{if(ticket!==weatherTicket)return;weatherStatus=tr("天気を取得できませんでした。再更新してください。","Weather unavailable. Try refreshing.")}
+finally{if(ticket===weatherTicket){weatherBusy=false;renderWeather();if(view==="detail")renderDetail()}}}
+function validate(s){
+const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),str=x=>typeof x==="string"&&x.length<=500,ident=x=>typeof x==="string"&&/^[a-zA-Z0-9_-]{1,100}$/.test(x),lbl=x=>obj(x)&&str(x.ja)&&str(x.en)&&(x.ja.trim()||x.en.trim()),unique=a=>new Set(a.map(x=>x.id)).size===a.length;
+if(!obj(s)||s.schema!==1||!["categories","catalog","scenes","lists","history"].every(k=>Array.isArray(s[k])&&s[k].length<20000)||!s.categories.length)throw Error("invalid");
+for(const k of ["categories","catalog","scenes","lists","history"]){if(!s[k].every(x=>obj(x)&&ident(x.id))||!unique(s[k]))throw Error("id")}
+const cats=new Set(s.categories.map(x=>x.id)),refs=new Set(s.catalog.map(x=>x.id));
+if(!s.categories.every(x=>lbl(x.label))||!s.catalog.every(x=>lbl(x.label)&&cats.has(x.cat))||!s.scenes.every(x=>lbl(x.label)&&typeof x.daily==="boolean"&&Array.isArray(x.ids)&&x.ids.every(i=>refs.has(i))&&new Set(x.ids).size===x.ids.length))throw Error("catalog");
+if(!s.lists.every(l=>lbl(l.label)&&typeof l.daily==="boolean"&&typeof l.logged==="boolean"&&/^\d{4}-\d{2}-\d{2}$/.test(l.day)&&Array.isArray(l.items)&&l.items.length<20000&&unique(l.items)&&l.items.every(i=>obj(i)&&ident(i.id)&&ident(i.ref)&&lbl(i.label)&&ident(i.cat)&&typeof i.required==="boolean"&&typeof i.done==="boolean"&&Number.isInteger(i.qty)&&i.qty>=1&&i.qty<=999)))throw Error("lists");
+if(!s.history.every(h=>lbl(h.label)&&ident(h.listId)&&Number.isFinite(h.time)&&Math.abs(h.time)<8.64e15&&Number.isInteger(h.done)&&Number.isInteger(h.total)&&h.done>=0&&h.done<=h.total))throw Error("history");
+const p=s.weather?.place;if(!obj(s.weather)||typeof s.weather.enabled!=="boolean"||(p!==null&&(!obj(p)||!["city","geo"].includes(p.mode)||!str(p.name)||!Number.isFinite(p.lat)||Math.abs(p.lat)>90||!Number.isFinite(p.lon)||Math.abs(p.lon)>180)))throw Error("weather");return s}
+function exportBackup(){const d=new Date(),stamp=localDay()+"-"+[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join("");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify({app:"PREP OS",version:1,language:lang,theme:dark?"dark":"light",data:state},null,2)],{type:"application/json"}));a.href=u;a.download="prep-os-backup-"+stamp+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function importBackup(e){const f=e.target.files?.[0];if(!f)return;try{if(f.size>15e6)throw Error();const b=JSON.parse(await f.text());if(b.app!=="PREP OS"||b.version!==1)throw Error();const next=validate(b.data);if(!confirm(tr("現在のデータをバックアップの内容で置き換えますか？","Replace current data with the backup?")))return;mutate(()=>{state=next},tr("バックアップを復元しました。","Backup restored."));if(b.language==="ja"||b.language==="en"){lang=b.language;localStorage.setItem(LANG,lang)}if(b.theme==="dark"||b.theme==="light"){dark=b.theme==="dark";localStorage.setItem(THEME,b.theme)}weatherTicket++;weatherBusy=false;autoReset();render();refreshWeather()}catch{message(tr("復元できませんでした。PREP OSの正しいバックアップを選択してください。","Restore failed. Choose a valid PREP OS backup."))}finally{e.target.value=""}}
+async function shareList(l){const t=name(l.label)+"\n"+l.items.map(i=>(i.done?"☑":"☐")+" "+itemLabel(i)+(i.qty>1?" ×"+i.qty:"")+(i.required?" ["+tr("必須","Required")+"]":"")).join("\n");try{if(navigator.share){await navigator.share({text:t});return}if(navigator.clipboard){await navigator.clipboard.writeText(t);message(tr("コピーしました。","Copied."));return}}catch(e){if(e.name==="AbortError")return}const a=document.createElement("a"),u=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.href=u;a.download="prep-os-checklist.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function editText(label,current){const v=prompt(label,current);return v===null?null:v.trim().slice(0,80)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,l=listBy(id);
+switch(a){
+case "nav":navTo(id);break;
+case "undo":if(undoState){const cur=state;state=undoState;undoState=null;if(!save())state=cur;if(!listBy(activeId)&&view==="detail")view=tab==="prepare"?"home":"main";notice=tr("直前の変更を取り消しました。","Last change undone.");render()}break;
+case "open":openList(id);break;
+case "back":view=tab==="prepare"?"home":"main";render();break;
+case "scene":beginPicker(id);break;
+case "custom":beginPicker();break;
+case "editList":beginPicker("",id);break;
+case "cancel":if(confirm(tr("編集中の内容を破棄しますか？","Discard unsaved changes?"))){draft=null;view=tab==="prepare"?(listBy(activeId)?"detail":"home"):"main";render()}break;
+case "saveDraft":saveDraft();break;
+case "removeDraft":draft.items=draft.items.filter(i=>i.id!==id);renderPickerRows();break;
+case "up":case "down":{const i=draft.items.findIndex(x=>x.id===id),j=i+(a==="up"?-1:1);if(i>=0&&j>=0&&j<draft.items.length){[draft.items[i],draft.items[j]]=[draft.items[j],draft.items[i]];renderPickerRows()}break}
+case "duplicate":if(l){const n=cp(l);n.id=uid();n.label=pair(l.label.ja+"（コピー）",l.label.en+" (copy)");n.items.forEach(i=>i.id=uid());resetList(n);mutate(()=>state.lists.push(n),tr("複製しました。","Duplicated."))}break;
+case "deleteList":if(l&&confirm(tr("このリストを削除しますか？ 履歴は残ります。","Delete this list? History will remain."))){if(activeId===id)view="main";mutate(()=>state.lists=state.lists.filter(x=>x.id!==id),tr("削除しました。","Deleted."))}break;
+case "reset":if(l&&confirm(tr("登録項目を残したまま、チェックをすべて解除しますか？","Reset all checkmarks without deleting items?")))mutate(()=>resetList(l),tr("チェックをリセットしました。","Checks reset."));break;
+case "filterAll":listFilter="all";renderDetail();break;case "filterPending":listFilter="pending";renderDetail();break;
+case "share":if(l)shareList(l);break;
+case "addWeather":{const item=itemBy(id),list=listBy(activeId);if(item&&list&&!list.items.some(i=>i.ref===id))mutate(()=>{const i=refItem(item);i.required=false;list.items.push(i)},tr("候補を追加しました。","Suggestion added."));break}
+case "deleteHistory":if(confirm(tr("この履歴を削除しますか？","Delete this record?")))mutate(()=>state.history=state.history.filter(h=>h.id!==id));break;
+case "clearHistory":if(confirm(tr("完了履歴をすべて削除しますか？","Delete all completion history?")))mutate(()=>state.history=[]);break;
+case "weatherSettings":tab="settings";view="main";settingView="main";render();break;
+case "refreshWeather":refreshWeather(true);break;
+case "citySearch":searchCity();break;case "chooseCity":if(cityResults[Number(id)])setPlace(cityResults[Number(id)]);break;
+case "geo":gps();break;case "clearPlace":if(confirm(tr("保存した天気地域を解除しますか？","Clear saved weather location?"))){state.weather.place=null;weatherCache=null;weatherTicket++;weatherBusy=false;save();try{localStorage.removeItem(CACHE)}catch{}render()}break;
+case "settingsMain":settingView="main";render();break;
+case "catalog":settingView="catalog";catalogEditing="";catalogQuery="";catalogCat="all";render();break;
+case "categories":settingView="categories";render();break;case "scenes":settingView="scenes";render();break;
+case "catalogAdd":{const v=$("catName").value.trim(),c=$("catSelect").value;if(!v||!catBy(c)){message(tr("候補名とカテゴリーを入力してください。","Enter an item name and category."));break}const old=itemBy(catalogEditing);catalogEditing="";mutate(()=>{if(old){if(v!==name(old.label))old.label=pair(v);old.cat=c;state.lists.forEach(l=>l.items.filter(x=>x.ref===old.id).forEach(x=>{x.label=cp(old.label);x.cat=c}))}else state.catalog.push({id:uid(),cat:c,label:pair(v)})},old?tr("候補を更新しました。","Item updated."):tr("候補を追加しました。","Item added."));break}
+case "catalogEdit":catalogEditing=id;render();window.scrollTo(0,0);break;case "catalogCancel":catalogEditing="";render();break;
+case "catalogDelete":if(confirm(tr("候補を削除しますか？ 作成済みリストの項目は保持します。","Delete this catalog item? Existing checklist entries remain.")))mutate(()=>{state.catalog=state.catalog.filter(i=>i.id!==id);state.scenes.forEach(s=>s.ids=s.ids.filter(x=>x!==id))},tr("候補を削除しました。","Item deleted."));break;
+case "categoryAdd":{const v=$("newCategory").value.trim();if(!v){message(tr("カテゴリー名を入力してください。","Enter a category name."));break}mutate(()=>state.categories.push({id:uid(),label:pair(v)}));break}
+case "categoryEdit":{const c=catBy(id);if(!c)break;const v=editText(tr("カテゴリー名","Category name"),name(c.label));if(v)mutate(()=>c.label=pair(v));break}
+case "categoryDelete":{if(state.categories.length<=1){message(tr("カテゴリーを最低1つ残してください。","Keep at least one category."));break}if(state.catalog.some(i=>i.cat===id)){message(tr("候補を移動または削除してからカテゴリーを削除してください。","Move or delete its items before deleting this category."));break}if(confirm(tr("カテゴリーを削除しますか？","Delete this category?")))mutate(()=>state.categories=state.categories.filter(c=>c.id!==id));break}
+case "templateAdd":beginPicker("","",true);break;case "templateEdit":beginPicker("",id,true);break;
+case "templateDelete":if(confirm(tr("テンプレートを削除しますか？ 作成済みリストは残ります。","Delete this template? Existing lists remain.")))mutate(()=>state.scenes=state.scenes.filter(s=>s.id!==id));break;
+case "export":exportBackup();break;
+}});
+document.addEventListener("change",e=>{const x=e.target,a=x.dataset.change,id=x.dataset.id;if(!a)return;
+if(a==="check"){const l=listBy(activeId);if(l)checkList(l,id,x.checked)}
+if(a==="daily"){const l=listBy(activeId);if(l)mutate(()=>{l.daily=x.checked;l.day=localDay()})}
+if(a==="draftDaily"&&draft)draft.daily=x.checked;
+if(a==="pick"&&draft){if(x.checked){if(!draft.items.some(i=>i.ref===id)&&itemBy(id))draft.items.push(refItem(itemBy(id)))}else draft.items=draft.items.filter(i=>i.ref!==id);renderPickerRows()}
+if(a==="required"&&draft){const i=draft.items.find(i=>i.id===id);if(i)i.required=x.checked}
+if(a==="qty"&&draft){const i=draft.items.find(i=>i.id===id);if(i){i.qty=qty(x.value);x.value=i.qty}}
+if(a==="weatherEnabled"){state.weather.enabled=x.checked;save();render();if(x.checked)refreshWeather()}
+});
+$("language").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem(LANG,lang);render()};
+$("theme").onclick=()=>{dark=!dark;localStorage.setItem(THEME,dark?"dark":"light");render()};
+window.addEventListener("focus",()=>{autoReset();if(!draft)render();refreshWeather()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){autoReset();if(!draft)render();refreshWeather()}});
+if(storageError)notice=tr("保存データを読み込めませんでした。上書き前にバックアップを確認してください。","Saved data could not be read. Check your backup before overwriting.");
+autoReset();render();refreshWeather();
+</script></body></html>
