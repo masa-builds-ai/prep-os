@@ -116,7 +116,13 @@ h3{font-size:15px;margin:8px 0}
 .selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .selector label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);padding:6px 7px;border:1px solid var(--line);background:var(--field);border-radius:9px;min-height:44px;margin:0;overflow-wrap:anywhere;min-width:0}
 .selector input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
-#selectedRows .checkrow{align-items:flex-start;flex-wrap:wrap}
+#selectedRows .checkrow{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:6px}
+#selectedRows .checkrow>.info{min-width:0;overflow-wrap:anywhere}
+#selectedRows .checkrow>.wrap{min-width:0;justify-content:flex-start}
+#selectedRows .checkrow .toggle{flex:0 0 auto;white-space:nowrap;font-size:13px;gap:5px}
+#selectedRows .checkrow .qty{flex:0 0 auto;width:52px}
+#selectedRows .checkrow button{flex:0 0 auto;white-space:nowrap}
+@media(min-width:560px){#selectedRows .checkrow{grid-template-columns:minmax(0,1fr) auto}#selectedRows .checkrow>.wrap{justify-content:flex-end}}
 .qty{width:60px;height:34px;padding:4px 5px;font-size:14px}
 .stickybar{position:sticky;top:0;z-index:2;background:var(--card);padding:4px 0 8px}
 #notice{min-height:0}
@@ -128,9 +134,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button.danger{color:var(--danger)}
 input[type=file]{font-size:12px;height:auto;padding:8px}
 @media(max-width:360px){main{padding:12px 12px 28px}.scenegrid button{font-size:12px}.pill{padding:6px 7px}.weatherbox{padding:7px}.checkrow{gap:5px}.selector label{font-size:12px}.qty{width:52px}.mini{padding:6px}}
-</style></head><body><main><header><div><h1>PREP OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.0</div></div><div class="controls"><button class="pill" id="language"></button><button class="pill" id="theme"></button></div></header><nav id="nav"></nav><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 21</div><div>Build. Learn. Repeat.</div></footer></main><script>
+</style></head><body><main><header><div><h1>PREP OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.1</div></div><div class="controls"><button class="pill" id="language"></button><button class="pill" id="theme"></button></div></header><nav id="nav"></nav><div id="notice" role="status" aria-live="polite"></div><section id="screen"></section><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 21</div><div>Build. Learn. Repeat.</div></footer></main><script>
 "use strict";
-const $=id=>document.getElementById(id),tr=(ja,en)=>lang==="ja"?ja:en;
+const statusTranslations=new Map();
+const $=id=>document.getElementById(id),tr=(ja,en)=>{const value=lang==="ja"?ja:en;statusTranslations.set(ja,[ja,en]);statusTranslations.set(en,[ja,en]);return value};
+const translateStatus=value=>statusTranslations.get(value)?.[lang==="ja"?0:1]??value;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cp=v=>JSON.parse(JSON.stringify(v)),uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
 const pair=(ja,en=ja)=>({ja,en}),name=o=>o?.[lang]||o?.ja||o?.en||"";
@@ -232,7 +240,33 @@ const rec=weatherSuggestions();if(rec.length)html+='<div class="small"><strong>'
 html+='<div class="small muted">'+tr("更新","Updated")+': '+esc(fmtTime(w.time))+(stale?' · '+tr("保存済み予報","Cached forecast"):"")+'</div>'+(weatherStatus?'<div class="small muted">'+esc(weatherStatus)+'</div>':"")+'<div class="small muted">'+tr("天気データ：","Weather data: ")+'<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div>';el.innerHTML=html}
 function renderWeatherSettings(){const el=$("weatherSettings");if(!el)return;el.innerHTML='<p class="small muted">'+tr("表示地域","Location")+': '+esc(state.weather.place?placeName(state.weather.place):tr("未設定","Not set"))+'</p><div class="split">'+btn("geo",tr("現在地を取得","Use location"))+btn("clearPlace",tr("地域を解除","Clear location"))+'</div><label for="citySearch" style="margin-top:10px">'+tr("都市名検索","City search")+'</label><div class="inlineinput"><input id="citySearch" placeholder="'+tr("例：東京 / Tokyo","e.g. Tokyo")+'" value="'+esc(cityQuery)+'">'+btn("citySearch",tr("検索","Search"),"","primary")+'</div><div id="cityResults">'+(cityStatus?'<p class="small muted">'+esc(cityStatus)+'</p>':"")+cityResults.map((p,i)=>'<div class="checkrow"><span class="info">'+esc(p.name)+'</span>'+btn("chooseCity",tr("選択","Select"),String(i),"mini")+'</div>').join("")+'</div>';$("citySearch").oninput=e=>cityQuery=e.target.value;$("citySearch").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();searchCity()}}}
 async function getJSON(url,ms=12000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{const r=await fetch(url,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}}
-async function searchCity(){const q=cityQuery.trim();if(q.length<2){cityStatus=tr("2文字以上を入力してください。","Enter at least two characters.");renderWeatherSettings();return}const ticket=++cityTicket;cityResults=[];cityStatus=tr("検索中…","Searching…");renderWeatherSettings();try{const url=new URL("https://geocoding-api.open-meteo.com/v1/search");url.search=new URLSearchParams({name:q,count:"10",language:lang,format:"json"});const r=await getJSON(url);if(ticket!==cityTicket)return;cityResults=(r.results||[]).filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude)).map(x=>({mode:"city",name:[x.name,x.admin1,x.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:x.latitude,lon:x.longitude}));cityStatus=cityResults.length?"":tr("該当する都市がありません。英語表記でも検索してください。","No city found. Try another spelling.")}catch{if(ticket!==cityTicket)return;cityStatus=tr("検索できませんでした。通信を確認してください。","City search failed. Check your connection.")}renderWeatherSettings()}
+const japaneseCityAliases=[
+["蕨","わらび","Warabi","埼玉県","Saitama"],["津","つ","Tsu","三重県","Mie"],["堺","さかい","Sakai","大阪府","Osaka"],["呉","くれ","Kure","広島県","Hiroshima"],["柏","かしわ","Kashiwa","千葉県","Chiba"],["関","せき","Seki","岐阜県","Gifu"],["萩","はぎ","Hagi","山口県","Yamaguchi"],["光","ひかり","Hikari","山口県","Yamaguchi"],["旭","あさひ","Asahi","千葉県","Chiba"],["燕","つばめ","Tsubame","新潟県","Niigata"]
+];
+function citySearchPlan(input){
+const q=input.normalize("NFKC").trim(),base=q.replace(/市$/u,"");
+const alias=japaneseCityAliases.find(([ja,kana])=>base===ja||base===kana||base===kana.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)));
+return {q,alias,queries:alias?[alias[2]]:[...new Set([q,base])].filter(x=>[...x].length>=2)};
+}
+async function searchCity(){
+const {alias,queries}=citySearchPlan(cityQuery),ticket=++cityTicket;cityResults=[];
+if(!queries.length){cityStatus=tr("都市名を2文字以上、またはローマ字で入力してください。例：蕨 / Warabi","Enter a city name (at least two characters; try romanized names such as Warabi).");renderWeatherSettings();return}
+cityStatus=tr("検索中…","Searching…");renderWeatherSettings();
+try{
+let results=[];
+for(const q of queries){
+const url=new URL("https://geocoding-api.open-meteo.com/v1/search");
+url.search=new URLSearchParams({name:q,count:"10",language:lang,format:"json"});
+if(alias)url.searchParams.set("countryCode","JP");
+const r=await getJSON(url);if(ticket!==cityTicket)return;
+results=(r.results||[]).filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude));if(results.length)break;
+}
+if(alias){const score=x=>{const pref=String(x.admin1||"").toLowerCase(),n=String(x.name||"").toLowerCase();return ([alias[3],alias[4]].some(v=>pref.startsWith(v.toLowerCase()))?4:0)+([alias[0],alias[0]+"市",alias[2],alias[2]+" city"].some(v=>n===v.toLowerCase())?2:0)};results.sort((a,b)=>score(b)-score(a))}
+cityResults=results.map(x=>({mode:"city",name:[x.name,x.admin1,x.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "),lat:x.latitude,lon:x.longitude}));
+cityStatus=cityResults.length?"":tr("該当する都市がありません。英語表記でも検索してください。","No city found. Try another spelling.")
+}catch{if(ticket!==cityTicket)return;cityStatus=tr("検索できませんでした。通信を確認してください。","City search failed. Check your connection.")}
+renderWeatherSettings()
+}
 function setPlace(p){state.weather.place=p;state.weather.enabled=true;save();weatherCache=null;weatherTicket++;weatherBusy=false;weatherStatus="";try{localStorage.removeItem(CACHE)}catch{}cityResults=[];cityStatus="";render();refreshWeather(true)}
 function gps(){if(!navigator.geolocation){message(tr("現在地に対応していません。都市検索をご利用ください。","Location unavailable. Use city search."));return}if(!confirm(tr("おおよその現在地を天気取得に利用しますか？","Use your approximate location for weather?")))return;message(tr("現在地を取得中…","Getting location…"));navigator.geolocation.getCurrentPosition(p=>{setPlace({mode:"geo",name:"",lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100});message(tr("現在地を設定しました。","Location set."))},()=>message(tr("取得できませんでした。都市検索をご利用ください。","Could not get location. Use city search.")),{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
 async function refreshWeather(force=false){const p=state.weather.place;if(!p||!state.weather.enabled||weatherBusy)return;const key=weatherKey(p);if(!force&&cached()&&Date.now()-cached().time<30*60000)return;weatherBusy=true;const ticket=++weatherTicket;weatherStatus=tr("取得中…","Updating…");renderWeather();
@@ -300,7 +334,7 @@ if(a==="required"&&draft){const i=draft.items.find(i=>i.id===id);if(i)i.required
 if(a==="qty"&&draft){const i=draft.items.find(i=>i.id===id);if(i){i.qty=qty(x.value);x.value=i.qty}}
 if(a==="weatherEnabled"){state.weather.enabled=x.checked;save();render();if(x.checked)refreshWeather()}
 });
-$("language").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem(LANG,lang);render()};
+$("language").onclick=()=>{lang=lang==="ja"?"en":"ja";localStorage.setItem(LANG,lang);notice=translateStatus(notice);cityStatus=translateStatus(cityStatus);weatherStatus=translateStatus(weatherStatus);render()};
 $("theme").onclick=()=>{dark=!dark;localStorage.setItem(THEME,dark?"dark":"light");render()};
 window.addEventListener("focus",()=>{autoReset();if(!draft)render();refreshWeather()});document.addEventListener("visibilitychange",()=>{if(!document.hidden){autoReset();if(!draft)render();refreshWeather()}});
 if(storageError)notice=tr("保存データを読み込めませんでした。上書き前にバックアップを確認してください。","Saved data could not be read. Check your backup before overwriting.");
